@@ -1,0 +1,30 @@
+{
+  "origins_by_kind": {
+    "alarm_policy": [
+      "desk"
+    ],
+    "span": [
+      "topology"
+    ],
+    "mapping": [
+      "topology"
+    ],
+    "alarm": [
+      "ids"
+    ],
+    "case_action": [
+      "desk"
+    ],
+    "handoff": [
+      "topology"
+    ]
+  },
+  "fields": {
+    "alarm_policy": "值班方对告警分类登记的最短处置后观察秒数。",
+    "span": "拓扑台声明的有效观察区间。sensor 是观察端，link 是链段，watched 为是否确认覆盖这一区间。",
+    "mapping": "拓扑证据。interval 是映射适用半开区间，left 和 right 是两侧局部会话名。revision 是业务修订，replaces 指向被取代的映射证据。",
+    "alarm": "IDS 记录。local_flow 仅在 sensor 下唯一。observed 给出可能的事件区间，seq 是该监测端采样序号。kind 是合成规则分类，zone 是影响所在安全域。",
+    "case_action": "值班操作。alarm 是查找到的告警 ref。kind 为 claim、treat、close、handover 之一。scope 是操作者期望更新的观察域。",
+    "handoff": "镜像观察交班。两端维护方分别报告看到的链段。其边界区间可能相交或存在缺口。"
+  }
+}

@@ -1,0 +1,319 @@
+[
+  {
+    "kind": "alarm_policy",
+    "origin": "desk",
+    "ref": "policy-window",
+    "data": {
+      "kind_name": "policy-drift",
+      "after_treatment_secs": 30
+    }
+  },
+  {
+    "kind": "span",
+    "origin": "topology",
+    "ref": "va",
+    "data": {
+      "sensor": "sid-A",
+      "link": "ingress",
+      "interval": [
+        0,
+        90
+      ],
+      "watched": true
+    }
+  },
+  {
+    "kind": "span",
+    "origin": "topology",
+    "ref": "vb",
+    "data": {
+      "sensor": "sid-B",
+      "link": "backhaul",
+      "interval": [
+        20,
+        80
+      ],
+      "watched": true
+    }
+  },
+  {
+    "kind": "span",
+    "origin": "topology",
+    "ref": "vc",
+    "data": {
+      "sensor": "sid-C",
+      "link": "ingress",
+      "interval": [
+        75,
+        115
+      ],
+      "watched": true
+    }
+  },
+  {
+    "kind": "span",
+    "origin": "topology",
+    "ref": "vd",
+    "data": {
+      "sensor": "sid-B",
+      "link": "backhaul",
+      "interval": [
+        80,
+        110
+      ],
+      "watched": false
+    }
+  },
+  {
+    "kind": "alarm",
+    "origin": "ids",
+    "ref": "al-1",
+    "data": {
+      "sensor": "sid-A",
+      "seq": 77,
+      "local_flow": "101",
+      "observed": [
+        59,
+        64
+      ],
+      "kind": "policy-drift",
+      "zone": "score",
+      "link": "ingress"
+    }
+  },
+  {
+    "kind": "alarm",
+    "origin": "ids",
+    "ref": "al-2",
+    "data": {
+      "sensor": "sid-B",
+      "seq": 73,
+      "local_flow": "101",
+      "observed": [
+        61,
+        66
+      ],
+      "kind": "policy-drift",
+      "zone": "feed",
+      "link": "backhaul"
+    }
+  },
+  {
+    "kind": "alarm",
+    "origin": "ids",
+    "ref": "al-3",
+    "data": {
+      "sensor": "sid-C",
+      "seq": 12,
+      "local_flow": "104",
+      "observed": [
+        78,
+        84
+      ],
+      "kind": "policy-drift",
+      "zone": "score",
+      "link": "ingress"
+    }
+  },
+  {
+    "kind": "mapping",
+    "origin": "topology",
+    "ref": "nm-1",
+    "data": {
+      "interval": [
+        59,
+        85
+      ],
+      "left": [
+        "sid-A",
+        "101"
+      ],
+      "right": [
+        "sid-B",
+        "101"
+      ],
+      "revision": 1,
+      "replaces": null
+    }
+  },
+  {
+    "kind": "case_action",
+    "origin": "desk",
+    "ref": "op-1",
+    "data": {
+      "kind": "claim",
+      "alarm": "al-1",
+      "actor": "shift-ming",
+      "scope": [
+        "score"
+      ]
+    }
+  },
+  {
+    "kind": "case_action",
+    "origin": "desk",
+    "ref": "op-2",
+    "data": {
+      "kind": "treat",
+      "alarm": "al-1",
+      "actor": "shift-ming",
+      "scope": [
+        "score"
+      ],
+      "at": 71
+    }
+  },
+  {
+    "kind": "handoff",
+    "origin": "topology",
+    "ref": "sw-1",
+    "data": {
+      "link": "ingress",
+      "outgoing": "sid-A",
+      "incoming": "sid-C",
+      "interval": [
+        75,
+        90
+      ]
+    }
+  },
+  {
+    "kind": "case_action",
+    "origin": "desk",
+    "ref": "op-3",
+    "data": {
+      "kind": "claim",
+      "alarm": "al-3",
+      "actor": "shift-lan",
+      "scope": [
+        "score"
+      ]
+    }
+  },
+  {
+    "kind": "mapping",
+    "origin": "topology",
+    "ref": "nm-2",
+    "data": {
+      "interval": [
+        59,
+        61
+      ],
+      "left": [
+        "sid-A",
+        "101"
+      ],
+      "right": [
+        "sid-B",
+        "101"
+      ],
+      "revision": 2,
+      "replaces": "nm-1"
+    }
+  },
+  {
+    "kind": "mapping",
+    "origin": "topology",
+    "ref": "nm-3",
+    "data": {
+      "interval": [
+        78,
+        86
+      ],
+      "left": [
+        "sid-A",
+        "101"
+      ],
+      "right": [
+        "sid-C",
+        "104"
+      ],
+      "revision": 1,
+      "replaces": null
+    }
+  },
+  {
+    "kind": "case_action",
+    "origin": "desk",
+    "ref": "op-4t",
+    "data": {
+      "kind": "treat",
+      "alarm": "al-2",
+      "actor": "shift-lan",
+      "scope": [
+        "feed"
+      ],
+      "at": 79
+    }
+  },
+  {
+    "kind": "case_action",
+    "origin": "desk",
+    "ref": "op-4",
+    "data": {
+      "kind": "close",
+      "alarm": "al-2",
+      "actor": "shift-lan",
+      "scope": [
+        "feed"
+      ],
+      "at": 110
+    }
+  },
+  {
+    "kind": "span",
+    "origin": "topology",
+    "ref": "ve",
+    "data": {
+      "sensor": "sid-D",
+      "link": "backhaul",
+      "interval": [
+        108,
+        160
+      ],
+      "watched": true
+    }
+  },
+  {
+    "kind": "handoff",
+    "origin": "topology",
+    "ref": "sw-2",
+    "data": {
+      "link": "backhaul",
+      "outgoing": "sid-B",
+      "incoming": "sid-D",
+      "interval": [
+        108,
+        112
+      ]
+    }
+  },
+  {
+    "kind": "span",
+    "origin": "topology",
+    "ref": "vf",
+    "data": {
+      "sensor": "sid-D",
+      "link": "backhaul",
+      "interval": [
+        79,
+        112
+      ],
+      "watched": true
+    }
+  },
+  {
+    "kind": "case_action",
+    "origin": "desk",
+    "ref": "op-5",
+    "data": {
+      "kind": "close",
+      "alarm": "al-2",
+      "actor": "shift-lan",
+      "scope": [
+        "feed"
+      ],
+      "at": 112
+    }
+  }
+]
